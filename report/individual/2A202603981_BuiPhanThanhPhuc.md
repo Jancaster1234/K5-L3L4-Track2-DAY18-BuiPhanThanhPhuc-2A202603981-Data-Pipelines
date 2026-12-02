@@ -78,7 +78,7 @@ Consumer ghi sink trước rồi mới commit offset. Cách này tránh mất me
 
 ## 5. Khó khăn và cách xử lý
 
-Tôi không gặp vướng mắc lớn khi làm bài. Điều làm tôi bất ngờ là ở thử nghiệm B, chuyển commit offset vào `finally` vẫn cho autograder 10/10 và merge vẫn khớp golden: bốn message đã nằm trong sink trước lúc crash. Tôi chạy lại thử nghiệm B trên bản sao và nhận cùng kết quả. Khi gộp autograder với kiểm tra biên, có 1 fail và 14 pass. Test append bắt được lỗi vì offset đã commit nên không còn message để replay, lượt append có crash chỉ còn 12 dòng. Kết quả này cho thấy chỉ nhìn merge chưa đủ để biết replay có hoạt động đúng.
+Tôi không gặp vướng mắc lớn khi làm bài. Điều làm tôi bất ngờ là ở thử nghiệm B, chuyển commit offset vào `finally` vẫn cho autograder 10/10 và merge vẫn khớp golden: bốn message đã nằm trong sink trước lúc crash. Tôi chạy lại thử nghiệm B trên bản sao bằng lệnh Claude Code đưa và nhận cùng kết quả. Khi gộp autograder với kiểm tra biên, có 1 fail và 14 pass. Test append bắt được lỗi vì offset đã commit nên không còn message để replay, lượt append có crash chỉ còn 12 dòng. Kết quả này cho thấy chỉ nhìn merge chưa đủ để biết replay có hoạt động đúng.
 
 ## 6. Tự đánh giá và sử dụng AI
 
@@ -99,7 +99,7 @@ Claude Code viết code của bảy TODO, tạo commit a286b8a cùng bản log �
 
 Tôi tự chạy lại test, lưu log và lấy số liệu trong `lab/results` bằng các lệnh Claude Code đưa. Tôi cùng Claude Code soạn và sửa nội dung bản báo cáo này theo dàn ý của mình.
 
-Tôi chạy `python lab/tools/check_frozen.py`, `python lab/tools/test_lab.py lab/tests/autograder -v` và `python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.py -v`; kết quả lưu trong repo là 17/17 file FROZEN khớp, 10 test autograder đạt và 18 test kiểm tra biên/FROZEN đạt. Tôi cũng chạy lại thử nghiệm B trên bản sao và nhận cùng kết quả. Tôi đọc và giải thích được `consume_batch_with_sink`: hàm ghi message vào sink trước, chỉ commit offset sau khi xử lý xong cả batch; nếu crash ở giữa thì offset chưa tiến, nên message có thể được đọc lại.
+Tôi chạy `python lab/tools/check_frozen.py`, `python lab/tools/test_lab.py lab/tests/autograder -v` và `python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.py -v`; kết quả lưu trong repo là 17/17 file FROZEN khớp, 10 test autograder đạt và 18 test kiểm tra biên/FROZEN đạt. Tôi cũng chạy lại thử nghiệm B trên bản sao bằng lệnh Claude Code đưa và nhận cùng kết quả. Tôi đọc và giải thích được `consume_batch_with_sink`: hàm ghi message vào sink trước, chỉ commit offset sau khi xử lý xong cả batch; nếu crash ở giữa thì offset chưa tiến, nên message có thể được đọc lại.
 
 ## 7. Tài liệu tham khảo
 
