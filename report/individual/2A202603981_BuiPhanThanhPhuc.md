@@ -31,9 +31,9 @@ CDC đọc các thay đổi trong WAL: có một event delete và một tombston
 ### M2 — Transactional Outbox
 
 - Lệnh lọc: `python lab/tools/test_lab.py lab/tests/autograder -k m2 -v` · Log riêng: [pytest-m2.txt](../../lab/results/pytest-m2.txt)
-- Commit: `a286b8a` · Code: [template.py](../../lab/src/template.py) · Log tổng thể: [pytest-core.txt](../../lab/results/pytest-core.txt) · Headers: [m2-headers.txt](../../lab/results/m2-headers.txt)
+- Commit: `a286b8a` · Code: [template.py](../../lab/src/template.py) · Log tổng thể: [pytest-core.txt](../../lab/results/pytest-core.txt) · Headers: [m2-headers.txt](../../lab/results/m2-headers.txt), test bổ sung [test_m2_headers.py](../../lab/results/test_m2_headers.py), log [pytest-m2-headers.txt](../../lab/results/pytest-m2-headers.txt)
 
-Nếu order và outbox được ghi ở hai transaction, lỗi giữa hai lần ghi có thể để lại order mà không có event. Khi ghi chung transaction, lỗi làm cả hai bảng rỗng. Router dùng `aggregateid` làm key; cùng key đi vào cùng partition, nơi thứ tự event được giữ. Autograder không kiểm headers; một lần gọi `route_outbox_event` được lưu trong m2-headers.txt cho topic `logix.outbox.event.Shipment`, key `LX-1` và headers `event_id=evt-1`, `event_type=ShipmentCreated`.
+Nếu order và outbox được ghi ở hai transaction, lỗi giữa hai lần ghi có thể để lại order mà không có event. Khi ghi chung transaction, lỗi làm cả hai bảng rỗng. Router dùng `aggregateid` làm key; cùng key đi vào cùng partition, nơi thứ tự event được giữ. Autograder không kiểm headers nên có thêm test bổ sung do Claude Code viết, 2 test đạt; test này nằm ngoài bộ test được cấp. Ngoài ra, một lần gọi `route_outbox_event` được lưu trong m2-headers.txt cho topic `logix.outbox.event.Shipment`, key `LX-1` và headers `event_id=evt-1`, `event_type=ShipmentCreated`.
 
 ### M3 — Crash-and-Replay Proof
 
@@ -85,15 +85,15 @@ Tôi không gặp vướng mắc lớn khi làm bài. Điều làm tôi bất ng
 **Tự đánh giá**
 
 - CP1: đạt. Hai test M1 đạt; batch còn 9 vận đơn, CDC có 1 delete, 1 tombstone và đủ bốn trạng thái.
-- CP2: đạt phần transaction, topic và key theo ba test M2. Headers đúng khi gọi thử (m2-headers.txt), nhưng không có test tự động.
+- CP2: đạt phần transaction, topic và key theo ba test M2. Headers đạt test bổ sung (test_m2_headers.py), ngoài autograder.
 - CP3: đạt. Merge khớp golden (5 dòng, 2.650.000 đồng, cùng SHA-256); append từ 12 lên 16 dòng.
 - CP4: đạt. Lag 50.918 byte, về 0 sau heartbeat; WAL còn giữ về 0 sau drop và reclaim.
 - CP5: đạt. v1, v2 được nhận; v3, v4 bị từ chối và nêu đúng tên trường.
-- Còn thiếu: test tự động cho headers; code M1–M5 nằm chung một commit, không tách theo milestone.
+- Còn thiếu: code M1–M5 nằm chung một commit, không tách theo milestone.
 
 **AI đã làm**
 
-Claude Code viết code của bảy TODO, tạo commit a286b8a cùng bản log đầu tiên, tạo khung và metadata báo cáo, soạn một bản báo cáo trước đó, đưa ghi chú từng mục và sửa một số câu trong bản này (mục 1, 3 và 6). Claude Code cũng chạy các thử nghiệm sửa code trên bản sao để hiểu lỗi (gồm thử nghiệm B ở mục 5), viết hướng dẫn, đưa lệnh chạy và review nhiều lần.
+Claude Code viết code của bảy TODO và test bổ sung cho headers, tạo commit a286b8a cùng bản log đầu tiên, tạo khung và metadata báo cáo, soạn một bản báo cáo trước đó, đưa ghi chú từng mục và sửa một số câu trong bản này (mục 1, 3 và 6). Claude Code cũng chạy các thử nghiệm sửa code trên bản sao để hiểu lỗi (gồm thử nghiệm B ở mục 5), viết hướng dẫn, đưa lệnh chạy và review nhiều lần.
 
 **Tôi tự kiểm tra**
 

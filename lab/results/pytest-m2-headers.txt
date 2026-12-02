@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.0, pytest-8.4.2, pluggy-1.7.0 -- D:\code\projects\ai20k\labs\K5-L3L4-Track2-DAY18-BuiPhanThanhPhuc-2A202603981-Data-Pipelines\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\code\projects\ai20k\labs\K5-L3L4-Track2-DAY18-BuiPhanThanhPhuc-2A202603981-Data-Pipelines
+configfile: lab\config\pytest.ini
+collecting ... collected 2 items
+
+lab/results/test_m2_headers.py::test_m2_routed_headers_match_the_committed_outbox_row[evt-hdr-01-ShipmentCreated] PASSED [ 50%]
+lab/results/test_m2_headers.py::test_m2_routed_headers_match_the_committed_outbox_row[evt-hdr-02-CodCollected] PASSED [100%]
+
+============================== 2 passed in 0.03s ==============================
