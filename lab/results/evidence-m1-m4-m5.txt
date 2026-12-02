@@ -1,0 +1,6 @@
+M1 9 1 1 ['CREATED', 'IN_TRANSIT', 'DELIVERY_FAILED', 'COD_COLLECTED']
+M4 {'lag_while_paused_bytes': 50918, 'alert_triggered': True, 'lag_after_heartbeat_bytes': 0, 'retained_wal_after_drop_bytes': 0}
+M5 v1_baseline {'compatible': True, 'registered_version': 1, 'breaking_fields': [], 'reasons': []}
+M5 v2_additive_with_default {'compatible': True, 'registered_version': 2, 'breaking_fields': [], 'reasons': []}
+M5 v3_breaking_required_no_default {'compatible': False, 'registered_version': None, 'breaking_fields': ['customs_clearance_code'], 'reasons': ["New required field 'customs_clearance_code' has no default"]}
+M5 v4_breaking_type_change {'compatible': False, 'registered_version': None, 'breaking_fields': ['cod_amount_vnd'], 'reasons': ["Field 'cod_amount_vnd' changed type from 'int' to 'string'"]}

@@ -21,7 +21,7 @@ Code nằm ở [template.py](../../lab/src/template.py). [pytest-core.txt](../..
 
 ### M1 — Delete Visibility
 
-- Lệnh lọc: `python lab/tools/test_lab.py lab/tests/autograder -k m1 -q`
+- Lệnh lọc: `python lab/tools/test_lab.py lab/tests/autograder -k m1 -v` · Log riêng: [pytest-m1.txt](../../lab/results/pytest-m1.txt) · Số liệu: [evidence-m1-m4-m5.txt](../../lab/results/evidence-m1-m4-m5.txt)
 - Commit: `a286b8a` · Code: [template.py](../../lab/src/template.py) · Log tổng thể: [pytest-core.txt](../../lab/results/pytest-core.txt)
 
 Sau khi nạp 10 vận đơn rồi xóa `LX-DEL-001`, batch còn 9. Batch chỉ đọc trạng thái cuối nên không còn dòng đã xóa và cũng không thấy trạng thái trung gian `DELIVERY_FAILED` của `LX-HOP-001`.
@@ -30,7 +30,7 @@ CDC đọc các thay đổi trong WAL: có một event delete và một tombston
 
 ### M2 — Transactional Outbox
 
-- Lệnh lọc: `python lab/tools/test_lab.py lab/tests/autograder -k m2 -q`
+- Lệnh lọc: `python lab/tools/test_lab.py lab/tests/autograder -k m2 -v` · Log riêng: [pytest-m2.txt](../../lab/results/pytest-m2.txt)
 - Commit: `a286b8a` · Code: [template.py](../../lab/src/template.py) · Log tổng thể: [pytest-core.txt](../../lab/results/pytest-core.txt) · Headers: [m2-headers.txt](../../lab/results/m2-headers.txt)
 
 Nếu order và outbox được ghi ở hai transaction, lỗi giữa hai lần ghi có thể để lại order mà không có event. Khi ghi chung transaction, lỗi làm cả hai bảng rỗng. Router dùng `aggregateid` làm key; cùng key đi vào cùng partition, nơi thứ tự event được giữ. Autograder không kiểm headers; một lần gọi `route_outbox_event` được lưu trong m2-headers.txt cho topic `logix.outbox.event.Shipment`, key `LX-1` và headers `event_id=evt-1`, `event_type=ShipmentCreated`.
@@ -38,7 +38,7 @@ Nếu order và outbox được ghi ở hai transaction, lỗi giữa hai lần 
 ### M3 — Crash-and-Replay Proof
 
 - Commit: `a286b8a` · Code: [template.py](../../lab/src/template.py) · Log: [pytest-core.txt](../../lab/results/pytest-core.txt)
-- Lệnh lọc: `python lab/tools/test_lab.py lab/tests/autograder -k m3 -q`
+- Lệnh lọc: `python lab/tools/test_lab.py lab/tests/autograder -k m3 -v` · Log riêng: [pytest-m3.txt](../../lab/results/pytest-m3.txt)
 - Kiểm tra biên: [pytest-edge.txt](../../lab/results/pytest-edge.txt) · Số liệu bốn lượt: [m3-four-runs.json](../../lab/results/m3-four-runs.json)
 
 | Lượt chạy                  | Số dòng |        Tổng COD |                                                  So với golden |
@@ -56,14 +56,14 @@ Append tạo dòng mới cho mỗi event c/u, kể cả event trùng, và bỏ q
 
 ### M4 — Replication Slot Hygiene
 
-- Lệnh lọc: `python lab/tools/test_lab.py lab/tests/autograder -k m4 -q`
+- Lệnh lọc: `python lab/tools/test_lab.py lab/tests/autograder -k m4 -v` · Log riêng: [pytest-m4.txt](../../lab/results/pytest-m4.txt) · Số liệu: [evidence-m1-m4-m5.txt](../../lab/results/evidence-m1-m4-m5.txt)
 - Commit: `a286b8a` · Code: [template.py](../../lab/src/template.py) · Log tổng thể: [pytest-core.txt](../../lab/results/pytest-core.txt)
 
 Khi connector dừng, slot không tiến nên WAL phải được giữ lại. Sau 12 lần ghi, lag đạt 50.918 byte, vượt ngưỡng 32.768. Khi connector chạy lại, heartbeat đẩy `confirmed_flush_lsn` lên và lag về 0. Drop slot rồi reclaim đưa WAL còn giữ về 0, nhưng mất vị trí đọc; để tiếp tục CDC cần slot mới và snapshot lại.
 
 ### M5 — Schema Evolution BACKWARD
 
-- Lệnh lọc: `python lab/tools/test_lab.py lab/tests/autograder -k m5 -q`
+- Lệnh lọc: `python lab/tools/test_lab.py lab/tests/autograder -k m5 -v` · Log riêng: [pytest-m5.txt](../../lab/results/pytest-m5.txt) · Số liệu: [evidence-m1-m4-m5.txt](../../lab/results/evidence-m1-m4-m5.txt)
 - Commit: `a286b8a` · Code: [template.py](../../lab/src/template.py) · Log tổng thể: [pytest-core.txt](../../lab/results/pytest-core.txt)
 
 v1 và v2 được nhận nên registry có hai version. v3 bị từ chối vì thêm trường bắt buộc `customs_clearance_code` không có default; v4 bị từ chối vì đổi `cod_amount_vnd` từ int sang string. Phần kiểm tra trong lab không xét trường bị xóa.
@@ -89,7 +89,7 @@ Tôi không gặp vướng mắc lớn khi làm bài. Điều làm tôi bất ng
 - CP3: đạt. Merge khớp golden (5 dòng, 2.650.000 đồng, cùng SHA-256); append từ 12 lên 16 dòng.
 - CP4: đạt. Lag 50.918 byte, về 0 sau heartbeat; WAL còn giữ về 0 sau drop và reclaim.
 - CP5: đạt. v1, v2 được nhận; v3, v4 bị từ chối và nêu đúng tên trường.
-- Còn thiếu: log pytest riêng cho từng M, test tự động cho headers; code M1–M5 nằm chung một commit, không tách theo milestone.
+- Còn thiếu: test tự động cho headers; code M1–M5 nằm chung một commit, không tách theo milestone.
 
 **AI đã làm**
 
